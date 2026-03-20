@@ -41,7 +41,7 @@ jobs:
   mvn:
     name: mvn (triggered by ${{ github.event.sender.login }})
     timeout-minutes: 360
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
       with:
@@ -51,7 +51,7 @@ jobs:
       with:
         java-version: 11
         distribution: temurin
-        cache: 'maven'
+        cache: maven
     - name: Show the first log message
       run: git log -n1
     - name: Install C Dependencies
