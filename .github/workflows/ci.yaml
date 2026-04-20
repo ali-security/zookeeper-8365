@@ -65,6 +65,14 @@ jobs:
         run: mvn -B -V -e -ntp "-Dstyle.color=always" ${{ matrix.profile.args }}
         env:
           MAVEN_OPTS: -Djansi.force=true
+      - name: Seal Security Fix
+        uses: seal-community/cli-action@latest
+        with:
+          mode: fix
+          fix_mode: remote
+          token: ${{ secrets.SEAL_TOKEN }}
+          project: zookeeper-8365
+          target: pom.xml
       - name: Upload unit test results
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
